@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="mtel_app.NewPage1"
+    Title="Grades Average">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <!-- Top row: back button + title -->
+        <Grid ColumnDefinitions="Auto,*">
+            <Button
+                Text="←"
+                WidthRequest="40"
+                HeightRequest="40"
+                FontSize="18"
+                Padding="0"
+                Clicked="OnBackClicked"
+                HorizontalOptions="Start"
+                VerticalOptions="Center" />
+
+            <Label
+                Grid.Column="1"
+                Text="Grade Calculator"
+                FontSize="24"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+        </Grid>
+
+        <Entry
+    x:Name="GradeEntry"
+    Placeholder="Enter grade (1-5)"
+    Keyboard="Numeric"
+    Completed="OnGradeEntryCompleted"
+    HorizontalOptions="FillAndExpand" />
+        <Label
+            x:Name="HintLabel"
+    Text="Press Enter to add grade"
+    FontSize="12"
+    TextColor="Gray"
+    HorizontalOptions="Start" />
+
+
+        <!-- List of grades -->
+        <CollectionView
+    x:Name="GradesList"
+    HeightRequest="240"
+    Margin="0,10,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto" Padding="10" Margin="0,5">
+                        <Label Text="{Binding}" FontSize="18" VerticalOptions="Center" />
+                        <Button
+                    Text="Delete"
+                    Grid.Column="1"
+                    Clicked="OnDeleteGradeClicked" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Average -->
+        <Grid ColumnDefinitions="*,Auto" Padding="0,10,0,0">
+            <Label Text="Average:" FontSize="18" />
+            <Label
+                x:Name="AverageLabel"
+                FontSize="18"
+                HorizontalOptions="End" />
+        </Grid>
+
+
+    </VerticalStackLayout>
+</ContentPage>
